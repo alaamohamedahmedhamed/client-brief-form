@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استبيان تأسيس وتصميم المواقع الاحترافية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #F3F1EC;
+      --header-bg: #14221B;
+      --header-ink: #F7F5EF;
+      --header-muted: #B8C7BE;
+      --paper: #FFFFFF;
+      --inset: #F6F5F0;
+      --ink: #17231D;
+      --muted: #55665D;
+      --accent: #1E5B43;
+      --accent-hover: #154431;
+      --accent-tint: #E6F1EC;
+      --gold: #C6924B;
+      --line: #D7DDD8;
+      --danger: #B42318;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: var(--canvas);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cairo', sans-serif;
+      line-height: 1.3;
+    }
+
+    /* رأس الصفحة بهوية الاستوديو */
+    .studio-banner {
+      background-color: var(--header-bg);
+      color: var(--header-ink);
+      padding: 40px 16px 56px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      margin-inline: auto;
+    }
+
+    .meta-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--header-ink);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .meta-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--gold);
+    }
+
+    .studio-banner h1 {
+      font-size: clamp(1.65rem, 4.2vw, 2.35rem);
+      font-weight: 900;
+      color: var(--header-ink);
+      margin-bottom: 10px;
+    }
+
+    .studio-banner p {
+      color: var(--header-muted);
+      font-size: 1rem;
+      max-width: 60ch;
+    }
+
+    /* جسم النموذج */
+    .form-shell {
+      margin-top: -28px;
+      padding: 0 16px 64px;
+    }
+
+    .step-card {
+      background-color: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(20, 34, 27, 0.05);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .step-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background-color: var(--header-bg);
+      color: var(--header-ink);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-header h2 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .req {
+      color: var(--danger);
+      margin-inline-start: 2px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background-color: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    select {
+      background-color: var(--inset);
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus,
+    button:focus-visible,
+    .check-card:focus-within {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-color: var(--accent);
+      background-color: var(--paper);
+    }
+
+    /* الصندوق الشرطي للنشاط */
+    .activity-panel {
+      margin-top: 16px;
+      padding: 18px;
+      background-color: var(--inset);
+      border: 1px solid var(--line);
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 12px;
+    }
+
+    .activity-panel h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .checks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .check-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 10px 12px;
+      background-color: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .check-card:hover {
+      border-color: var(--accent);
+    }
+
+    .check-card input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .check-card input[type="checkbox"]:checked + span {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* الأزرار وحالات التنبيه */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      flex: 1 1 240px;
+      min-height: 52px;
+      padding: 12px 20px;
+      border-radius: 11px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-whatsapp {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-copy {
+      background-color: var(--paper);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-copy:hover {
+      background-color: var(--inset);
+      border-color: var(--accent);
+    }
+
+    .feedback-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      font-weight: 600;
+    }
+
+    .feedback-banner.success {
+      display: block;
+      background-color: var(--accent-tint);
+      color: var(--accent-hover);
+      border: 1px solid #B7D8C9;
+    }
+
+    .feedback-banner.error {
+      display: block;
+      background-color: #FEF3F2;
+      color: var(--danger);
+      border: 1px solid #FECDCA;
+    }
+
+    @media (max-width: 640px) {
+      .studio-banner {
+        padding: 28px 14px 44px;
+      }
+      .form-shell {
+        padding: 0 12px 48px;
+      }
+      .step-card {
+        padding: 18px 14px;
+      }
+      .grid-2,
+      .checks-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn {
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-banner">
+    <div class="container">
+      <div class="meta-strip">
+        <span class="meta-dot" aria-hidden="true"></span>
+        <span>متوافق مع الموبايل والكمبيوتر • إرسال فوري عبر واتساب</span>
+      </div>
+      <h1>نموذج استلام متطلبات تصميم موقعك الإلكتروني</h1>
+      <p>اختر نوع نشاطك التجاري من القائمة وستظهر لك الأسئلة المخصصة لمشروعك تلقائياً، ثم أرسل ملخص طلبك بضغطة واحدة.</p>
+    </div>
+  </header>
+
+  <main class="form-shell">
+    <div class="container">
+      <form id="briefForm" novalidate>
+        <!-- الخطوة 1 -->
+        <section class="step-card" aria-labelledby="step1-heading">
+          <div class="step-header">
+            <span class="step-badge">1</span>
+            <h2 id="step1-heading">البيانات الأساسية والتواصل</h2>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="clientName">الاسم الكامل <span class="req">*</span></label>
+              <input type="text" id="clientName" name="clientName" placeholder="مثال: أ. محمود حسن" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="brandName">اسم المشروع أو العلامة التجارية <span class="req">*</span></label>
+              <input type="text" id="brandName" name="brandName" placeholder="مثال: مطعم الشرق / أكاديمية النور" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="clientPhone">رقم الواتساب للتواصل <span class="req">*</span></label>
+              <input type="tel" id="clientPhone" name="clientPhone" dir="ltr" placeholder="+20 10xxxxxxxx" autocomplete="tel" />
+            </div>
+            <div class="field">
+              <label for="domainStatus">حالة الدومين والاستضافة</label>
+              <select id="domainStatus" name="domainStatus">
+                <option value="أحتاج حجز دومين واستضافة جديدة">أحتاج حجز دومين واستضافة جديدة</option>
+                <option value="لديّ دومين واستضافة جاهزان">لديّ دومين واستضافة جاهزان</option>
+                <option value="لديّ دومين فقط وأحتاج استضافة">لديّ دومين فقط وأحتاج استضافة</option>
+                <option value="غير متأكد وأحتاج استشارة">غير متأكد وأحتاج استشارة</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="currentLinks">روابط صفحاتك الحالية (فيسبوك، إنستجرام، خرائط جوجل، أو موقع سابق)</label>
+            <input type="text" id="currentLinks" name="currentLinks" placeholder="ضع الروابط المتوفرة حالياً إن وجدت" />
+          </div>
+        </section>
+
+        <!-- الخطوة 2 -->
+        <section class="step-card" aria-labelledby="step2-heading">
+          <div class="step-header">
+            <span class="step-badge">2</span>
+            <h2 id="step2-heading">نوع النشاط والأسئلة المخصصة</h2>
+          </div>
+
+          <div class="field">
+            <label for="businessType">اختر نوع النشاط التجاري <span class="req">*</span></label>
+            <select id="businessType" name="businessType">
+              <option value="">-- اختر نوع النشاط لتظهر لك أسئلته المخصصة --</option>
+              <option value="restaurant">مطعم أو كافيه</option>
+              <option value="resort">قرية سياحية أو فندق أو منتجع</option>
+              <option value="gym">جيم أو نادي رياضي</option>
+              <option value="laundry">مغسلة ملابس أو سيارات</option>
+              <option value="academy">منصة كورسات تعليمية</option>
+              <option value="clinic">عيادة طبية أو مركز تجميل</option>
+              <option value="ecommerce">متجر إلكتروني</option>
+              <option value="corporate">شركة خدمات أو عقارات أو مقاولات</option>
+              <option value="other">نشاط آخر</option>
+            </select>
+          </div>
+
+          <div id="conditionalContainer" aria-live="polite"></div>
+        </section>
+
+        <!-- الخطوة 3 -->
+        <section class="step-card" aria-labelledby="step3-heading">
+          <div class="step-header">
+            <span class="step-badge">3</span>
+            <h2 id="step3-heading">الهوية البصرية، المحتوى، والإرسال</h2>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="languages">لغات الموقع المطلوبة</label>
+              <select id="languages" name="languages">
+                <option value="العربية فقط">العربية فقط</option>
+                <option value="الإنجليزية فقط">الإنجليزية فقط</option>
+                <option value="ثنائي اللغة (العربية + الإنجليزية)">ثنائي اللغة (العربية + الإنجليزية)</option>
+                <option value="أكثر من لغتين">أكثر من لغتين</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="brandingStatus">حالة اللوجو والألوان</label>
+              <select id="brandingStatus" name="brandingStatus">
+                <option value="لديّ لوجو وألوان معتمدة">لديّ لوجو وألوان معتمدة</option>
+                <option value="لديّ لوجو فقط وأحتاج تنسيق الألوان">لديّ لوجو فقط وأحتاج تنسيق الألوان</option>
+                <option value="أحتاج تصميم لوجو وهوية كاملة">أحتاج تصميم لوجو وهوية كاملة</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="contentStatus">جاهزية النصوص والصور والأسعار</label>
+              <select id="contentStatus" name="contentStatus">
+                <option value="جاهزة بالكامل">جاهزة بالكامل</option>
+                <option value="قيد التجهيز حالياً">قيد التجهيز حالياً</option>
+                <option value="أحتاج مساعدة في كتابة المحتوى وتنسيقه">أحتاج مساعدة في كتابة المحتوى وتنسيقه</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="deliveryTimeline">الموعد المستهدف للتسليم</label>
+              <select id="deliveryTimeline" name="deliveryTimeline">
+                <option value="خلال أسبوعين (مستعجل)">خلال أسبوعين (مستعجل)</option>
+                <option value="خلال 3 إلى 4 أسابيع">خلال 3 إلى 4 أسابيع</option>
+                <option value="مرن حسب حجم الموقع">مرن حسب حجم الموقع</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>مميزات إضافية مطلوبة</label>
+            <div class="checks-grid">
+              <label class="check-card">
+                <input type="checkbox" name="generalAddon" value="زر واتساب وتواصل سريع" checked />
+                <span>زر واتساب وتواصل سريع</span>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" name="generalAddon" value="لوحة تحكم لإدارة الموقع" checked />
+                <span>لوحة تحكم لإدارة الموقع</span>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" name="generalAddon" value="تهيئة محركات البحث (SEO)" />
+                <span>تهيئة محركات البحث (SEO)</span>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" name="generalAddon" value="ربط بيكسل الإعلانات والتحليلات" />
+                <span>ربط بيكسل الإعلانات والتحليلات</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="notes">ملاحظات إضافية أو روابط مواقع يعجبك تصميمها</label>
+            <textarea id="notes" name="notes" maxlength="1000" placeholder="اكتب أي تفاصيل إضافية، عدد الفروع، أفكار خاصة، أو روابط مواقع تعجبك..."></textarea>
+          </div>
+
+          <div class="action-bar">
+            <button type="submit" class="btn btn-whatsapp">إرسال ملخص الطلب عبر واتساب</button>
+            <button type="button" id="copySummaryBtn" class="btn btn-copy">نسخ ملخص البيانات</button>
+          </div>
+
+          <div id="feedbackBox" class="feedback-banner" role="status" aria-live="polite"></div>
+        </section>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    const MY_WHATSAPP_NUMBER = "201065279292";
+
+    const ACTIVITY_SCHEMA = {
+      restaurant: {
+        title: "تفاصيل المطعم أو الكافيه",
+        fields: [
+          {
+            label: "نظام المنيو المطلوب",
+            kind: "select",
+            options: ["منيو QR تفاعلي بالأسعار", "منيو مع نظام طلبات أونلاين وتوصيل", "منيو تعريفي بسيط"]
+          },
+          {
+            label: "عدد الفروع",
+            kind: "select",
+            options: ["فرع واحد", "من 2 إلى 5 فروع", "أكثر من 5 فروع"]
+          },
+          {
+            label: "الخدمات المطلوبة في الموقع",
+            kind: "checks",
+            options: ["حجز طاولات أونلاين", "توصيل دليفري", "استلام من الفرع", "دفع إلكتروني"]
+          }
+        ]
+      },
+      resort: {
+        title: "تفاصيل القرية السياحية أو الفندق أو المنتجع",
+        fields: [
+          {
+            label: "آلية الحجز المطلوبة",
+            kind: "select",
+            options: ["نموذج طلب حجز يصل واتساب وإيميل", "حجز فوري بتواريخ وتوافر الغرف", "ربط مع منصات الحجز"]
+          },
+          {
+            label: "عملات عرض الأسعار",
+            kind: "select",
+            options: ["الجنيه المصري فقط", "الجنيه المصري + الدولار / اليورو", "حسب دولة الزائر"]
+          },
+          {
+            label: "الوحدات والمرافق المعروضة",
+            kind: "checks",
+            options: ["شاليهات وفيلات", "غرف وأجنحة فندقية", "شاطئ وحمامات سباحة", "جولة فيديو وصور عالية الدقة"]
+          }
+        ]
+      },
+      gym: {
+        title: "تفاصيل الجيم أو النادي الرياضي",
+        fields: [
+          {
+            label: "نظام الاشتراكات",
+            kind: "select",
+            options: ["عرض الباقات والحجز عبر واتساب", "اشتراك ودفع أونلاين مباشر", "باقات + تدريب خاص (PT)"]
+          },
+          {
+            label: "الأقسام والخصائص المطلوبة",
+            kind: "checks",
+            options: ["جدول مواعيد الكلاسات", "ملفات المدربين", "حجز حصة تجريبية", "قسم منفصل للسيدات والرجال", "حاسبة السعرات وكتلة الجسم"]
+          }
+        ]
+      },
+      laundry: {
+        title: "تفاصيل المغسلة",
+        fields: [
+          {
+            label: "تخصص المغسلة",
+            kind: "select",
+            options: ["مغسلة ملابس وسجاد ومفروشات", "مغسلة سيارات وتلميع", "الاثنان معاً"]
+          },
+          {
+            label: "آلية الطلب والتسعير",
+            kind: "checks",
+            options: ["استلام وتسليم من المنزل", "حجز موعد بالفرع", "قائمة أسعار بالقطعة", "باقات اشتراك شهرية", "تتبع حالة الطلب"]
+          }
+        ]
+      },
+      academy: {
+        title: "تفاصيل منصة الكورسات التعليمية",
+        fields: [
+          {
+            label: "نموذج عمل المنصة",
+            kind: "select",
+            options: ["منصة لمدرب فردي", "أكاديمية متعددة المدربين مع بوابة انضمام", "منصة كورسات + مدونة مقالات"]
+          },
+          {
+            label: "المميزات التعليمية والمالية",
+            kind: "checks",
+            options: ["مسارات تعليمية متسلسلة", "شهادات إتمام برمز تحقق", "اختبارات وتقييمات", "بوابات دفع إلكترونية", "تحويل بنكي ومحافظ وإنستاباي مع إيصال", "كوبونات خصم"]
+          }
+        ]
+      },
+      clinic: {
+        title: "تفاصيل العيادة الطبية أو مركز التجميل",
+        fields: [
+          {
+            label: "حجم العيادة أو المركز",
+            kind: "select",
+            options: ["عيادة طبيب واحد", "مركز طبي متعدد التخصصات والأطباء"]
+          },
+          {
+            label: "الخصائص المطلوبة",
+            kind: "checks",
+            options: ["حجز موعد باليوم والساعة", "تأكيد الحجز عبر واتساب", "استشارات أونلاين", "معرض حالات قبل وبعد", "مقالات وتوعية طبية"]
+          }
+        ]
+      },
+      ecommerce: {
+        title: "تفاصيل المتجر الإلكتروني",
+        fields: [
+          {
+            label: "عدد المنتجات التقريبي",
+            kind: "select",
+            options: ["أقل من 50 منتج", "من 50 إلى 300 منتج", "أكثر من 300 منتج"]
+          },
+          {
+            label: "خصائص البيع والشحن والدفع",
+            kind: "checks",
+            options: ["مقاسات وألوان وخيارات للمنتج", "حساب الشحن حسب المحافظة", "الدفع عند الاستلام", "بوابات دفع إلكتروني", "كوبونات خصم"]
+          }
+        ]
+      },
+      corporate: {
+        title: "تفاصيل الشركة أو العقارات أو المقاولات",
+        fields: [
+          {
+            label: "الهدف الأساسي من الموقع",
+            kind: "select",
+            options: ["تعريف بالشركة وسابقة الأعمال", "عرض مشاريع ووحدات عقارية", "استقبال طلبات عرض سعر"]
+          },
+          {
+            label: "الإضافات المطلوبة",
+            kind: "checks",
+            options: ["فلترة الوحدات بالمنطقة والسعر والمساحة", "تحميل بروشور PDF", "عرض خطط السداد", "ملف تعريفي للشركة"]
+          }
+        ]
+      },
+      other: {
+        title: "تفاصيل النشاط",
+        fields: [
+          {
+            label: "ما طبيعة نشاطك والهدف الأساسي من الموقع؟",
+            kind: "text",
+            placeholder: "اكتب وصفاً مختصراً لطبيعة العمل والخطوة المطلوبة من الزائر"
+          }
+        ]
+      }
+    };
+
+    const form = document.getElementById("briefForm");
+    const businessTypeEl = document.getElementById("businessType");
+    const conditionalContainer = document.getElementById("conditionalContainer");
+    const copySummaryBtn = document.getElementById("copySummaryBtn");
+    const feedbackBox = document.getElementById("feedbackBox");
+
+    function showFeedback(message, isError = false) {
+      feedbackBox.textContent = message;
+      feedbackBox.className = `feedback-banner ${isError ? "error" : "success"}`;
+    }
+
+    function renderActivityFields(typeKey) {
+      conditionalContainer.innerHTML = "";
+      const schema = ACTIVITY_SCHEMA[typeKey];
+      if (!schema) return;
+
+      const panel = document.createElement("div");
+      panel.className = "activity-panel";
+
+      const title = document.createElement("h3");
+      title.textContent = schema.title;
+      panel.appendChild(title);
+
+      schema.fields.forEach((field, idx) => {
+        const group = document.createElement("div");
+        group.className = "field";
+
+        if (field.kind === "select") {
+          const id = `dyn_${typeKey}_${idx}`;
+          const label = document.createElement("label");
+          label.setAttribute("for", id);
+          label.textContent = field.label;
+
+          const select = document.createElement("select");
+          select.id = id;
+          select.className = "dyn-input";
+          select.dataset.question = field.label;
+
+          field.options.forEach((opt) => {
+            const option = document.createElement("option");
+            option.value = opt;
+            option.textContent = opt;
+            select.appendChild(option);
+          });
+
+          group.append(label, select);
+        } else if (field.kind === "text") {
+          const id = `dyn_${typeKey}_${idx}`;
+          const label = document.createElement("label");
+          label.setAttribute("for", id);
+          label.textContent = field.label;
+
+          const input = document.createElement("input");
+          input.type = "text";
+          input.id = id;
+          input.className = "dyn-input";
+          input.dataset.question = field.label;
+          input.placeholder = field.placeholder || "";
+
+          group.append(label, input);
+        } else if (field.kind === "checks") {
+          const label = document.createElement("label");
+          label.textContent = field.label;
+
+          const grid = document.createElement("div");
+          grid.className = "checks-grid";
+
+          field.options.forEach((opt) => {
+            const card = document.createElement("label");
+            card.className = "check-card";
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.className = "dyn-check";
+            checkbox.dataset.question = field.label;
+            checkbox.value = opt;
+
+            const text = document.createElement("span");
+            text.textContent = opt;
+
+            card.append(checkbox, text);
+            grid.appendChild(card);
+          });
+
+          group.append(label, grid);
+        }
+
+        panel.appendChild(group);
+      });
+
+      conditionalContainer.appendChild(panel);
+    }
+
+    businessTypeEl.addEventListener("change", (e) => {
+      feedbackBox.className = "feedback-banner";
+      feedbackBox.textContent = "";
+      renderActivityFields(e.target.value);
+    });
+
+    function validateForm() {
+      const name = document.getElementById("clientName").value.trim();
+      const brand = document.getElementById("brandName").value.trim();
+      const phone = document.getElementById("clientPhone").value.trim();
+      const type = businessTypeEl.value;
+
+      if (!name) {
+        showFeedback("أدخل الاسم الكامل قبل إرسال الطلب.", true);
+        document.getElementById("clientName").focus();
+        return false;
+      }
+      if (!brand) {
+        showFeedback("أدخل اسم المشروع أو العلامة التجارية قبل الإرسال.", true);
+        document.getElementById("brandName").focus();
+        return false;
+      }
+      if (phone.replace(/\D/g, "").length < 8) {
+        showFeedback("أدخل رقم واتساب صحيحاً للتواصل.", true);
+        document.getElementById("clientPhone").focus();
+        return false;
+      }
+      if (!type) {
+        showFeedback("اختر نوع النشاط التجاري من القائمة المنسدلة أولاً.", true);
+        businessTypeEl.focus();
+        return false;
+      }
+      return true;
+    }
+
+    function compileSummary() {
+      const name = document.getElementById("clientName").value.trim();
+      const brand = document.getElementById("brandName").value.trim();
+      const phone = document.getElementById("clientPhone").value.trim();
+      const domain = document.getElementById("domainStatus").value;
+      const links = document.getElementById("currentLinks").value.trim() || "لا يوجد حالياً";
+      const typeKey = businessTypeEl.value;
+      const typeLabel = ACTIVITY_SCHEMA[typeKey]?.title.replace(/^تفاصيل\s+/, "") || "غير محدد";
+
+      const dynLines = [];
+      document.querySelectorAll(".dyn-input").forEach((el) => {
+        const val = el.value.trim();
+        if (val) dynLines.push(`• ${el.dataset.question}: ${val}`);
+      });
+
+      const groupedChecks = {};
+      document.querySelectorAll(".dyn-check:checked").forEach((cb) => {
+        const q = cb.dataset.question;
+        if (!groupedChecks[q]) groupedChecks[q] = [];
+        groupedChecks[q].push(cb.value);
+      });
+      Object.entries(groupedChecks).forEach(([q, items]) => {
+        dynLines.push(`• ${q}: ${items.join("، ")}`);
+      });
+
+      const langs = document.getElementById("languages").value;
+      const branding = document.getElementById("brandingStatus").value;
+      const content = document.getElementById("contentStatus").value;
+      const timeline = document.getElementById("deliveryTimeline").value;
+      const notes = document.getElementById("notes").value.trim() || "لا توجد ملاحظات إضافية";
+
+      const addons = Array.from(document.querySelectorAll('input[name="generalAddon"]:checked'))
+        .map((cb) => cb.value)
+        .join("، ") || "لا يوجد";
+
+      return [
+        "*طلب تصميم موقع إلكتروني جديد*",
+        "------------------------",
+        `*العميل:* ${name}`,
+        `*المشروع:* ${brand}`,
+        `*واتساب العميل:* ${phone}`,
+        `*نوع النشاط:* ${typeLabel}`,
+        `*الدومين والاستضافة:* ${domain}`,
+        `*الروابط الحالية:* ${links}`,
+        dynLines.length ? `\n*تفاصيل النشاط:*\n${dynLines.join("\n")}` : "",
+        `\n*الهوية والمواصفات:*\n• اللغات: ${langs}\n• الهوية البصرية: ${branding}\n• جاهزية المحتوى: ${content}\n• موعد التسليم: ${timeline}\n• مميزات إضافية: ${addons}`,
+        `\n*ملاحظات العميل:*\n${notes}`
+      ].filter(Boolean).join("\n");
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!validateForm()) return;
+
+      const summary = compileSummary();
+      const waUrl = `https://wa.me/${MY_WHATSAPP_NUMBER}?text=${encodeURIComponent(summary)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      showFeedback("تم تجهيز ملخص طلبك وفتح محادثة واتساب للإرسال.");
+    });
+
+    copySummaryBtn.addEventListener("click", async () => {
+      if (!validateForm()) return;
+
+      const summary = compileSummary();
+      try {
+        await navigator.clipboard.writeText(summary);
+        showFeedback("تم نسخ ملخص الطلب إلى الحافظة بنجاح.");
+      } catch {
+        showFeedback("تعذر النسخ التلقائي؛ اضغط على زر الإرسال عبر واتساب مباشرة.", true);
+      }
+    });
+  </script>
+</body>
+</html>
